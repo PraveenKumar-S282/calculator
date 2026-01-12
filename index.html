@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+
+<style>
+body {
+    background: #f3f3f3;
+    font-family: "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.calc {
+    width: 340px;
+    background: #fafafa;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    padding: 15px;
+}
+
+.header {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.display {
+    height: 70px;
+    background: #fff;
+    border: 1px solid #ddd;
+    font-size: 36px;
+    text-align: right;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow-x: auto;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+button {
+    height: 55px;
+    font-size: 18px;
+    border: none;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px #ddd;
+}
+
+button:hover {
+    background: #eaeaea;
+}
+
+.light {
+    background: #f5f5f5;
+}
+
+.operator {
+    background: #f0f0f0;
+}
+
+.equal {
+    background: #0078d7;
+    color: white;
+    font-size: 22px;
+}
+
+.equal:hover {
+    background: #0063b1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calc">
+    <div class="header">Standard</div>
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+        <button class="light" onclick="clearAll()">C</button>
+        <button class="light" onclick="backspace()">⌫</button>
+        <button class="light" onclick="press('%')">%</button>
+        <button class="operator" onclick="press('/')">÷</button>
+
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button class="operator" onclick="press('*')">×</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button class="operator" onclick="press('-')">−</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button class="operator" onclick="press('+')">+</button>
+
+        <button onclick="toggleSign()">±</button>
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+let expression = "";
+
+function updateDisplay() {
+    display.innerText = expression || "0";
+}
+
+function press(value) {
+    expression += value;
+    updateDisplay();
+}
+
+function calculate() {
+    try {
+        expression = eval(expression).toString();
+        updateDisplay();
+    } catch {
+        expression = "";
+        display.innerText = "Error";
+    }
+}
+
+function clearAll() {
+    expression = "";
+    updateDisplay();
+}
+
+function backspace() {
+    expression = expression.slice(0, -1);
+    updateDisplay();
+}
+
+function toggleSign() {
+    if (expression.startsWith("-")) {
+        expression = expression.slice(1);
+    } else {
+        expression = "-" + expression;
+    }
+    updateDisplay();
+}
+
+/* 🎹 KEYBOARD SUPPORT */
+document.addEventListener("keydown", function (e) {
+    if (!isNaN(e.key) || "+-*/.".includes(e.key)) {
+        press(e.key);
+    } 
+    else if (e.key === "Enter") {
+        e.preventDefault();
+        calculate();
+    } 
+    else if (e.key === "Backspace") {
+        backspace();
+    } 
+    else if (e.key === "Escape") {
+        clearAll();
+    }
+});
+</script>
+
+</body>
+</html>
